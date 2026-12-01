@@ -1,0 +1,1 @@
+patient_id,cohort,center,sex,age,height_cm,weight_kg,histology,stage,diabetes,hypertension,smoking,drinking,LDH,albumin,NLR,PLR,ECOG,treatment,OS_months,OS_event,PFS_months,PFS_event,SPV,RKV,LKV,LVV,PNV,RAGV,LAGV

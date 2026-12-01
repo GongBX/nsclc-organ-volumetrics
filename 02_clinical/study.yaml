@@ -1,0 +1,46 @@
+# Fill the required analysis settings. Dataset-specific checks are optional.
+# Paths are relative to the repository root (run commands there).
+input: inputs/cohort.csv
+cutoffs: inputs/cutoffs.csv
+output: outputs/clinical
+derivation_center: WHUH
+# Set expected cohort sizes or center labels only when auditing a specific dataset.
+expected_counts: null
+expected_nsclc_centers: null
+expected_derivation_count: null
+# Manuscript methods report 0.2. Confirm the archived value and the distance scale.
+psm:
+  caliper: 0.2
+  distance: null  # logit_sd, logit_absolute, probability_sd, or probability_absolute
+  order: null     # largest, smallest, or input; greedy 1:1 without replacement
+  expected_pairs: null  # Optional check against a previously verified pair count.
+  comparison_test: auto_unpaired # Historical comparison; use paired for signed-rank sensitivity.
+covariates_numeric: [age, BMI, LDH, albumin, NLR, PLR]
+covariates_categorical: [sex, stage, histology, diabetes, hypertension, smoking, drinking, ECOG, treatment]
+# For a feature-specific continuous Cox model, SD is calculated in the pooled cohort before covariate deletion.
+# If actual analysis used model-specific SD, change to analysis_sample.
+sd_scope: null  # pooled or analysis_sample
+subgroup_scope: null  # pooled or validation; confirm final Supplementary Figures 10/11
+categorical_cox_scope: null  # pooled or validation; confirm final categorical table
+survival_rate_scope: null  # pooled or validation; confirm final Supplementary Table 9
+subgroups:
+  # Confirm age and other thresholds from your final analysis script/figures.
+  age: {kind: threshold, value: 65}
+  sex: {kind: category}
+  stage: {kind: category}
+  histology: {kind: category}
+  diabetes: {kind: category}
+  hypertension: {kind: category}
+  smoking: {kind: category}
+  drinking: {kind: category}
+  BMI: {kind: threshold, value: 25}
+  NLR: {kind: threshold, value: 2}
+  PLR: {kind: threshold, value: 150}
+# No automatic optimization on the validation centers. Thresholds come from X-tile exports.
+xtile:
+  version_reported: '4.2.1'
+  min_quantile: 0.25
+  max_quantile: 0.75
+  min_group_fraction: 0.25
+  objective: OS_logrank_chisquare
+  high_rule: greater_than

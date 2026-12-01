@@ -1,0 +1,18 @@
+# Never publish patient-level data, identifiers, original images, or model binaries.
+/private/
+/inputs/
+/outputs/
+/demo/
+*.nii
+*.nii.gz
+*.dcm
+*.pth
+*.xlsx
+*.rds
+*.RData
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.Rhistory

@@ -1,0 +1,5 @@
+# Python 3.11. Install the selected CPU/CUDA PyTorch build first.
+nnunetv2==2.6.2
+nibabel==5.3.2
+numpy==1.26.4
+PyYAML==6.0.3

@@ -1,0 +1,15 @@
+# Supply the externally prepared single-channel NIfTI directory.
+images: inputs/imaging/prepared
+output: outputs/segmentation
+nnunet_version: "2.6.2"
+# Point to the Dataset291 3d_fullres model configuration folder.
+model_dir: inputs/imaging/model_directory
+fold: 0
+checkpoint: checkpoint_final.pth
+checkpoint_sha256: null
+# Enter the recorded inference settings for the study.
+device: null
+step_size: null
+use_mirroring: null
+preprocessing_workers: null
+export_workers: null

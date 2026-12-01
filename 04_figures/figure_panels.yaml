@@ -1,0 +1,58 @@
+# Inspect panel pathway IDs against the exact manuscript figure and GMT.
+# Empty immune lists draw all saved TISIDB TIL signatures, ordered by the source GMT.
+figure_dir: outputs/figures/rna
+plot_seed: 20260715
+# The manuscript stars are based on nominal P values. The panel tables also report BH q values.
+star_measure: p
+output_dir: outputs/rna
+# These pathway IDs correspond to the labels visible in the submitted figures.
+# Verify exact IDs against the downloaded GMT release before running.
+figure5:
+  hallmark_gsea:
+    SPV:
+      - HALLMARK_INTERFERON_GAMMA_RESPONSE
+      - HALLMARK_INTERFERON_ALPHA_RESPONSE
+      - HALLMARK_ALLOGRAFT_REJECTION
+      - HALLMARK_IL2_STAT5_SIGNALING
+      - HALLMARK_INFLAMMATORY_RESPONSE
+    RAGV:
+      - HALLMARK_OXIDATIVE_PHOSPHORYLATION
+      - HALLMARK_FATTY_ACID_METABOLISM
+      - HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+      - HALLMARK_TGF_BETA_SIGNALING
+      - HALLMARK_COAGULATION
+  hallmark_ridge:
+    LAGV:
+      - HALLMARK_ALLOGRAFT_REJECTION
+      - HALLMARK_G2M_CHECKPOINT
+      - HALLMARK_OXIDATIVE_PHOSPHORYLATION
+      - HALLMARK_FATTY_ACID_METABOLISM
+      - HALLMARK_MTORC1_SIGNALING
+  # Replace/confirm these exact IDs against the TISIDB GMT and saved ssGSEA outputs.
+  immune_signatures:
+    SPV: []
+    RAGV: []
+    LAGV: []
+  # Optional named display labels; keys must be exact signature IDs from the GMT.
+  signature_display: {}
+supplementary_figure8:
+  go_bp_gsea:
+    SPV:
+      - GOBP_ANTIGEN_PROCESSING_AND_PRESENTATION
+      - GOBP_LYMPHOCYTE_MEDIATED_IMMUNITY
+      - GOBP_ADAPTIVE_IMMUNE_RESPONSE_BASED_ON_SOMATIC_RECOMBINATION_OF_IMMUNE_RECEPTORS_BUILT_FROM_IMMUNOGLOBULIN_SUPERFAMILY_DOMAINS
+      - GOBP_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE
+      - GOBP_REGULATION_OF_IMMUNE_EFFECTOR_PROCESS
+    RAGV:
+      - GOBP_OXIDATIVE_PHOSPHORYLATION
+      - GOBP_PROTEIN_TRANSPORT
+      - GOBP_FATTY_ACID_BETA_OXIDATION  # Confirm this mapping against the original exported panel.
+      - GOBP_ENDOPLASMIC_RETICULUM_MEMBRANE_ORGANIZATION
+      - GOBP_MULTIVESICULAR_BODY_SORTING_PATHWAY
+  go_bp_ridge:
+    LAGV:
+      - GOBP_LYMPHOCYTE_MEDIATED_IMMUNITY
+      - GOBP_B_CELL_MEDIATED_IMMUNITY
+      - GOBP_ANTIGEN_RECEPTOR_MEDIATED_SIGNALING_PATHWAY
+      - GOBP_ADAPTIVE_IMMUNE_RESPONSE_BASED_ON_SOMATIC_RECOMBINATION_OF_IMMUNE_RECEPTORS_BUILT_FROM_IMMUNOGLOBULIN_SUPERFAMILY_DOMAINS
+      - GOBP_OXIDATIVE_PHOSPHORYLATION

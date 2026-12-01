@@ -1,0 +1,32 @@
+# Load the cohort-adjusted expression matrix from the preparation script or an archived run.
+expression: outputs/public_rna/combat_expression.tsv
+samples: outputs/public_rna/rna_samples.csv
+output: outputs/rna
+r_version: "4.3.1"
+strict_versions: true
+versions: {limma: "3.58.1", fgsea: "1.28.0", GSVA: "1.50.5"}
+expected_genes: null  # Optional check on the input gene count.
+grouping:
+  # Use each organ's median raw volume across the pooled public CT–RNA samples.
+  volumes: inputs/public/organ_volumes.csv
+  # Large is above the organ median. Exact ties are assigned to Small.
+gsea:
+  gmt: {Hallmark: inputs/public/genesets/h.all.v2026.1.Hs.symbols.gmt, GO_BP: inputs/public/genesets/c5.go.bp.v2026.1.Hs.symbols.gmt}
+  min_size: 15
+  max_size: 500
+  # The number of eligible pathways depends on the ranked genes in the input.
+  expected_tests: {Hallmark: null, GO_BP: null}
+  permutations: {Hallmark: [1000000], GO_BP: [10000, 100000, 1000000]}
+  # Reset seeds per organ. Confirm the retry seed convention against archived runs.
+  seeds: {Hallmark: [20260713], GO_BP: [20260715, 20260716, 20260717]}
+immune:
+  til_gmt: inputs/public/genesets/TISIDB_TIL.gmt
+  companion_gmt: inputs/public/genesets/ImmuneFunction.gmt
+  expected_til: 28
+  expected_companion: 13
+  min_matched: 5
+  min_fraction: 0.50
+  run_sensitivity: true
+  run_cohort_sensitivity: true
+  n_permutations: 10000
+  permutation_seed: 20260715

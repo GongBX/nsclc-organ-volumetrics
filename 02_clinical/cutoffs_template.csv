@@ -1,0 +1,15 @@
+feature,cutoff,source_cohort,outcome,method
+SPV,,WHUH,OS,X-tile
+RKV,,WHUH,OS,X-tile
+LKV,,WHUH,OS,X-tile
+LVV,,WHUH,OS,X-tile
+PNV,,WHUH,OS,X-tile
+RAGV,,WHUH,OS,X-tile
+LAGV,,WHUH,OS,X-tile
+SPI,,WHUH,OS,X-tile
+RKI,,WHUH,OS,X-tile
+LKI,,WHUH,OS,X-tile
+LVI,,WHUH,OS,X-tile
+PNI,,WHUH,OS,X-tile
+RAGI,,WHUH,OS,X-tile
+LAGI,,WHUH,OS,X-tile

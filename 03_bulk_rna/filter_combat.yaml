@@ -1,0 +1,10 @@
+# Provide an already aligned gene-symbol matrix on the log2(TPM+1) scale.
+expression: inputs/public/harmonized_expression.tsv
+samples: inputs/public/expression_samples.csv
+output: outputs/public_rna
+r_version: "4.3.1"
+versions: {sva: "3.50.0"}
+min_positive_fraction: 0.50
+# Optional audit checks for a specific dataset.
+expected_cohort_counts: null
+expected_genes: null
