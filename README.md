@@ -4,7 +4,7 @@ Core analysis scripts for the NSCLC organ volumetrics study. Run the scripts fro
 
 ## 1. Organ segmentation and volume measurement
 
-[segment.py](01_segmentation/segment.py) runs nnU-Net v2.6.2 on prepared CT NIfTI files using the [official TotalSegmentator v2.0.0 Dataset291 weights](https://github.com/wasserth/TotalSegmentator/releases/tag/v2.0.0-weights) (`3d_fullres`, fold 0). [measure_volumes.py](01_segmentation/measure_volumes.py) calculates organ volumes in cm³ from the masks. Install the [Python dependencies](01_segmentation/requirements.txt) and complete [segmentation.yaml](01_segmentation/segmentation.yaml).
+[segment.py](01_segmentation/segment.py) runs nnU-Net v2.6.2 on prepared CT NIfTI files using the [official TotalSegmentator v2.0.0 Dataset291 weights](https://github.com/wasserth/TotalSegmentator/releases/tag/v2.0.0-weights) (`3d_fullres`, fold 0). [measure_volumes.py](01_segmentation/measure_volumes.py) calculates organ volumes from the masks. Install the [Python dependencies](01_segmentation/requirements.txt) and complete [segmentation.yaml](01_segmentation/segmentation.yaml).
 
 ## 2. Clinical analysis
 
@@ -16,4 +16,4 @@ Core analysis scripts for the NSCLC organ volumetrics study. Run the scripts fro
 
 ## 4. Figure generation
 
-[clinical_figures.py](04_figures/clinical_figures.py) plots the saved clinical results. The [RNA plotting script](04_figures/reproduce_transcriptomic_figures.R) uses saved analysis outputs and [figure_panels.yaml](04_figures/figure_panels.yaml) to generate Figure 5 and Supplementary Figure 8.
+[clinical_figures.py](04_figures/clinical_figures.py) plots the saved clinical results. The [RNA plotting script](04_figures/reproduce_transcriptomic_figures.R) uses saved analysis outputs and [figure_panels.yaml](04_figures/figure_panels.yaml) to generate Figures.
